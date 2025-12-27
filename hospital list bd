@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Hospital List BD | All Hospitals in Bangladesh</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Hospital List BD – বাংলাদেশের সকল সরকারি ও বেসরকারি হাসপাতালের তালিকা, ফোন নাম্বার, এম্বুলেন্স ও জরুরি নাম্বার।">
+<meta name="keywords" content="hospital list bd, bangladesh hospital list, ambulance number bd">
+<meta name="author" content="Sejaan Sagor">
+
+<style>
+:root{--grad:linear-gradient(135deg,#f857a6,#5b86e5);}
+body{margin:0;font-family:Segoe UI,sans-serif;background:#f4f6fb;}
+header{background:var(--grad);color:#fff;padding:25px 15px;text-align:center;}
+header h1{margin:0;font-size:26px}
+header p{opacity:.9}
+
+.filter{padding:15px}
+select{
+width:100%;padding:12px;margin-bottom:10px;
+border:none;border-radius:12px;font-size:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.1)
+}
+
+.ad-box{
+margin:15px;padding:15px;text-align:center;
+border:2px dashed #bbb;border-radius:10px;background:#fff;color:#666
+}
+
+.card{
+background:#fff;margin:15px;padding:15px;border-radius:14px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+animation:fade .4s ease
+}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1}}
+
+.card h3{margin:0}
+.card p{color:#666;font-size:14px}
+
+.btn{
+display:inline-block;margin:6px 5px 0 0;
+padding:10px 14px;border-radius:25px;
+background:var(--grad);color:#fff;
+text-decoration:none;font-size:14px;
+transition:.3s
+}
+.btn:hover{transform:scale(1.05)}
+
+.emergency{
+background:#fff;margin:15px;padding:15px;border-radius:14px
+}
+.emergency a{
+display:block;margin:6px 0;
+font-weight:bold;color:#e91e63;text-decoration:none
+}
+
+footer{
+text-align:center;font-size:13px;padding:15px;color:#777
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏥 Hospital List BD</h1>
+<p>বাংলাদেশের সকল হাসপাতালের তালিকা</p>
+</header>
+
+<!-- 🔽 District / Upazila Filter -->
+<div class="filter">
+<select id="district">
+<option value="">📍 জেলা নির্বাচন করুন</option>
+</select>
+<select id="upazila">
+<option value="">🏘️ উপজেলা নির্বাচন করুন</option>
+</select>
+</div>
+
+<!-- 📢 Native Ad -->
+<div class="ad-box">🔶 Native Banner Ad Place</div>
+
+<!-- 🚨 Emergency Numbers -->
+<div class="emergency">
+<h3>🚨 জরুরি নাম্বার</h3>
+<a href="tel:999">📞 999 – National Emergency</a>
+<a href="tel:16163">🚒 Fire Service</a>
+<a href="tel:100">🚓 Police</a>
+</div>
+
+<!-- 📋 Hospital List -->
+<div id="list"></div>
+
+<!-- 📞 Contact Info -->
+<div class="card">
+<h3>📞 Contact Information</h3>
+<p>যেকোনো তথ্যের জন্য যোগাযোগ করুন</p>
+<a class="btn" href="tel:01309424909">📱 Call: 01309424909</a>
+<a class="btn" href="mailto:sejaansagor2000@gmail.com">✉️ Email</a>
+<a class="btn" href="https://www.facebook.com/sejaan.sagor" target="_blank">📘 Facebook</a>
+</div>
+
+<!-- 📢 Social Bar Ad -->
+<div class="ad-box">🔷 Social Bar Ad Place</div>
+
+<footer>
+© 2025 Hospital List BD <br>
+Developed by <strong>Sejaan Sagor</strong>
+</footer>
+
+<script>
+const hospitals=[
+{district:"Dhaka",upazila:"Dhanmondi",name:"Dhaka Medical College Hospital",phone:"0255165088",ambulance:"01700000000",map:"https://maps.google.com?q=Dhaka+Medical+College"},
+{district:"Dhaka",upazila:"Mirpur",name:"National Institute of Traumatology (NITOR)",phone:"029002055",ambulance:"01800000000",map:"https://maps.google.com?q=NITOR"},
+{district:"Chattogram",upazila:"Pahartali",name:"Chittagong Medical College Hospital",phone:"031619400",ambulance:"01900000000",map:"https://maps.google.com?q=Chittagong+Medical+College"}
+];
+
+const dSelect=document.getElementById("district");
+const uSelect=document.getElementById("upazila");
+const list=document.getElementById("list");
+
+function render(data){
+list.innerHTML="";
+data.forEach(h=>{
+list.innerHTML+=`
+<div class="card">
+<h3>${h.name}</h3>
+<p>📍 ${h.district}, ${h.upazila}</p>
+<a class="btn" href="tel:${h.phone}">📞 Hospital Call</a>
+<a class="btn" href="tel:${h.ambulance}">🚑 Ambulance</a>
+<a class="btn" href="${h.map}" target="_blank">🗺️ Map</a>
+</div>`;
+});
+}
+
+const districts=[...new Set(hospitals.map(h=>h.district))];
+districts.forEach(d=>dSelect.innerHTML+=`<option value="${d}">${d}</option>`);
+
+dSelect.addEventListener("change",()=>{
+uSelect.innerHTML='<option value="">🏘️ উপজেলা নির্বাচন করুন</option>';
+const ups=[...new Set(hospitals.filter(h=>h.district===dSelect.value).map(h=>h.upazila))];
+ups.forEach(u=>uSelect.innerHTML+=`<option value="${u}">${u}</option>`);
+render(hospitals.filter(h=>h.district===dSelect.value));
+});
+
+uSelect.addEventListener("change",()=>{
+render(hospitals.filter(h=>h.district===dSelect.value && h.upazila===uSelect.value));
+});
+
+render(hospitals);
+</script>
+
+</body>
+</html>
